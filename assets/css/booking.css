@@ -1,0 +1,535 @@
+
+        :root {
+            --color-primary: #00aaff;
+            --color-secondary: #ffaa00;
+            --color-text: #333;
+            --color-background: #f0f4f8;
+            --color-card-bg: #ffffff;
+            --color-success: #00796B;
+            --color-warning: #D84315;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-background);
+            color: var(--color-text);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; 
+            min-height: 100vh;
+            padding-top: 30px;
+            transition: background-color 0.3s ease;
+        }
+
+        body.confirmation-view-active, body.eticket-view-active {
+            background-color: #e6f7ff;
+        }
+
+        .main-content {
+            width: 100%;
+            max-width: 500px;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: var(--color-card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            border-top: 5px solid var(--color-primary);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .form-container h1 {
+            text-align: center;
+            color: var(--color-primary);
+            margin-bottom: 0;
+            font-size: 2em;
+            font-weight: 800;
+        }
+
+        .form-container h2 {
+            text-align: center;
+            color: var(--color-secondary);
+            margin-top: 5px;
+            margin-bottom: 30px;
+            font-size: 1.2em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        input[type="email"],
+        input[type="date"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--color-primary);
+            outline: none;
+            box-shadow: 0 0 5px rgba(0, 170, 255, 0.3);
+        }
+
+        .name-inputs, .dob-inputs {
+            display: flex;
+            gap: 10px;
+        }
+
+        .name-inputs input {
+            flex: 1;
+        }
+
+        .dob-inputs select {
+            flex: 1;
+        }
+
+        .form-container button[type="submit"] {
+            width: 100%;
+            background-color: var(--color-secondary);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 20px;
+        }
+
+        .form-container button[type="submit"]:hover {
+            background-color: #ff9000;
+        }
+
+
+        .confirmation-card {
+            border-top: 5px solid var(--color-success);
+        }
+
+        .header-section {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+
+        .main-title {
+            color: var(--color-success);
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+
+        .check-icon {
+            font-size: 3em;
+            color: var(--color-success);
+        }
+
+        .greeting {
+            text-align: center;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .greeting span {
+            font-weight: bold;
+            color: var(--color-primary);
+        }
+
+        .detail-section {
+            margin-bottom: 25px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #f7f9fc;
+        }
+
+        .detail-title {
+            color: var(--color-primary);
+            border-bottom: 2px dashed #ddd;
+            padding-bottom: 8px;
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 1em;
+            border-bottom: 1px dotted #e0e0e0;
+        }
+
+        .detail-item span:first-child {
+            font-weight: normal;
+            color: #555;
+        }
+
+        .detail-item span:last-child {
+            font-weight: bold;
+            color: var(--color-text);
+            text-align: right;
+        }
+
+        .total-price-item {
+            font-size: 1.2em;
+            font-weight: bold;
+            border-top: 2px solid var(--color-primary);
+            margin-top: 10px;
+            padding-top: 10px !important;
+        }
+
+        .transfer-info, .cash-info {
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border: 1px dashed var(--color-primary);
+            background-color: #e8f5fe;
+        }
+
+        .transfer-info .bank-name {
+            font-weight: bold;
+            color: var(--color-warning);
+            font-size: 1.1em;
+        }
+
+        .warning-box {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 0.95em;
+            line-height: 1.4;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px 10px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #007bbd;
+            box-shadow: 0 4px 10px rgba(0, 170, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: #f0f0f0;
+            color: var(--color-text);
+            border: 1px solid #ccc;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e0e0e0;
+        }
+
+        .help-text {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: #888;
+        }
+
+        .eticket-container {
+            border-top: 5px solid var(--color-secondary);
+            padding: 40px 30px;
+            background-image: repeating-linear-gradient(-45deg, #fff, #fff 10px, #f9f9f9 10px, #f9f9f9 20px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .eticket-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px dashed #ccc;
+        }
+
+        .eticket-header h2 {
+            color: var(--color-warning);
+            font-size: 2em;
+            margin: 0;
+        }
+
+        .tourly-logo {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: var(--color-primary);
+        }
+
+        .tourly-logo .fas {
+            color: var(--color-secondary);
+            margin-right: 5px;
+        }
+
+        .booking-code-section {
+            text-align: center;
+            padding: 15px;
+            background-color: var(--color-primary);
+            color: white;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .booking-code-section span {
+            display: block;
+            font-size: 0.8em;
+        }
+
+        .booking-code-section strong {
+            font-size: 2em;
+            letter-spacing: 5px;
+            font-family: monospace;
+        }
+
+        .ticket-flight-info h3 {
+            color: var(--color-text);
+            font-size: 1.4em;
+            border-left: 5px solid var(--color-secondary);
+            padding-left: 10px;
+            margin-bottom: 20px;
+        }
+
+        .trip-details {
+            padding: 15px 0;
+        }
+
+        .trip-segment {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .trip-times {
+            flex-shrink: 0;
+            width: 80px;
+            text-align: right;
+        }
+
+        .trip-times .time {
+            display: block;
+            font-size: 1.8em;
+            font-weight: bold;
+            color: var(--color-primary);
+        }
+
+        .trip-times .date {
+            display: block;
+            font-size: 0.8em;
+            color: #777;
+        }
+
+        .trip-timeline {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 80px;
+            flex-shrink: 0;
+            width: 10px;
+        }
+
+        .trip-timeline .dot {
+            width: 15px;
+            height: 15px;
+            background-color: var(--color-secondary);
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px var(--color-secondary);
+        }
+
+        .trip-timeline .line {
+            flex-grow: 1;
+            width: 2px;
+            background-color: #ccc;
+            margin-top: 5px;
+        }
+
+        .trip-locations {
+            flex-grow: 1;
+            line-height: 1.4;
+        }
+
+        .trip-locations .place {
+            display: block;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        .trip-locations .terminal {
+            display: block;
+            font-size: 0.9em;
+            color: #777;
+        }
+
+        .eticket-footer {
+            border-top: 2px dashed #ccc;
+            padding-top: 20px;
+            margin-top: 30px;
+        }
+
+        .eticket-footer .detail-item {
+            border: none;
+            padding: 5px 0;
+        }
+
+        .passenger-info {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #fff8e8;
+            border: 1px solid #ffd79c;
+            border-radius: 5px;
+            font-size: 0.85em;
+            color: #9c5c21;
+        }
+
+        .print-btn-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .print-btn {
+            background-color: var(--color-success);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .print-btn:hover {
+            background-color: #005a4e;
+        }
+
+        @media print {
+            body {
+                background-color: white !important;
+                padding: 0;
+                margin: 0;
+            }
+            .main-content {
+                max-width: 100%;
+            }
+            .container {
+                box-shadow: none !important;
+                border: 1px solid #000 !important;
+                border-radius: 0 !important;
+                border-top: 5px solid var(--color-secondary) !important;
+            }
+            .print-btn-container {
+                display: none;
+            }
+            .eticket-container {
+                background-image: none;
+            }
+        }
+        
+        @media (max-width: 540px) {
+            .main-content {
+                padding: 10px; 
+                max-width: 100%; 
+            }
+
+            .container {
+                padding: 20px 15px; 
+                border-radius: 0; 
+            }
+
+            .form-container h1 {
+                font-size: 1.6em;
+            }
+
+            .name-inputs, .dob-inputs {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .name-inputs input:first-child,
+            .dob-inputs select:not(:last-child) {
+                margin-bottom: 10px;
+            }
+            
+            .button-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .btn {
+                width: 100%; 
+                padding: 15px 10px;
+            }
+
+            .eticket-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .eticket-header h2, .tourly-logo {
+                margin-bottom: 10px;
+            }
+
+            .trip-segment {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+                padding-top: 10px;
+                border-bottom: 1px dashed #eee;
+            }
+            
+            .trip-times {
+                text-align: left;
+                width: 100%;
+                padding-bottom: 5px;
+            }
+            
+            .trip-timeline {
+                display: none;
+            }
+            
+            .trip-locations .place {
+                font-size: 1.1em;
+            }
+        }

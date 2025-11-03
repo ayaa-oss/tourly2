@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wisata Pantai — Pelajari Lebih Lanjut</title>
+  <link rel="stylesheet" href="assets/css/submit.css">
+</head>
+<body>
+  <main class="container" id="main">
+    <header>
+      <div>
+        <h1>Pelajari Lebih Lanjut — Wisata Pantai</h1>
+        <p class="lead">Temukan informasi menarik tentang pantai-pantai indah di Indonesia</p>
+      </div>
+      <nav aria-label="Aksi cepat">
+        <a class="btn" href="#tips">Tips & Persiapan</a>
+      </nav>
+    </header>
+
+    <section aria-labelledby="popular-beaches">
+      <h2 id="popular-beaches" style="margin-top:22px; font-size:1.1rem">Pantai Populer</h2>
+      <div class="grid" role="list">
+        <!-- Pantai Uluwatu -->
+        <article class="card" role="listitem">
+          <img src="assets/images/uluwatu.jpeg" alt="Pemandangan tebing di Pantai Uluwatu, Bali"/>
+          <h3>Pantai Uluwatu (Bali)</h3>
+          <p>Dikenal dengan tebing megah dan pura di ujung tebing, Pantai Uluwatu cocok untuk surfing dan menikmati matahari terbenam.</p>
+          <div class="actions">
+            <a class="btn" data-beach="Pantai Uluwatu" href="#" onclick="openModal(event)">Pelajari lebih lanjut tentang Pantai Uluwatu</a>
+            <a class="btn ghost" href="https://www.google.com/maps/search/Uluwatu+Bali" target="_blank">Lihat Peta</a>
+          </div>
+        </article>
+
+        <!-- Pantai Kyoko -->
+        <article class="card" role="listitem">
+          <img src="assets/images/pantai kyko.jpeg" alt="Pantai berpasir putih di Lampung"/>
+          <h3>Pantai Kyoko (Lampung)</h3>
+          <p>Memiliki pasir putih lembut dan air laut jernih, Pantai Kyoko menjadi destinasi favorit wisatawan lokal dan mancanegara.</p>
+          <div class="actions">
+            <a class="btn" data-beach="Pantai Kyoko" href="#" onclick="openModal(event)">Pelajari lebih lanjut tentang Pantai Kyoko</a>
+            <a class="btn ghost" href="https://www.google.com/maps/search/Lampung+beach" target="_blank">Lihat Peta</a>
+          </div>
+        </article>
+
+        <!-- Pantai Suluban -->
+        <article class="card" role="listitem">
+          <img src="assets/images/suluban ntt.jpeg" alt="Pantai Suluban dengan karang dan gua alami"/>
+          <h3>Pantai Suluban (Bali)</h3>
+          <p>Pantai unik tersembunyi di balik tebing, populer untuk surfing dan fotografi dengan pemandangan laut biru yang memukau.</p>
+          <div class="actions">
+            <a class="btn" data-beach="Pantai Suluban" href="#" onclick="openModal(event)">Pelajari lebih lanjut tentang Pantai Suluban</a>
+            <a class="btn ghost" href="https://www.google.com/maps/search/Suluban+Bali" target="_blank">Lihat Peta</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="tips" style="margin-top:20px">
+      <h2>Tips & Persiapan</h2>
+      <ul>
+        <li>Periksa ramalan cuaca dan pasang surut sebelum berangkat.</li>
+        <li>Bawa tabir surya, topi, air minum, dan kantong sampah kecil.</li>
+        <li>Gunakan tautan deskriptif untuk aksesibilitas yang lebih baik.</li>
+        <li>Jika berencana snorkeling/menyelam, cek fasilitas penyewaan alat dan izin setempat.</li>
+      </ul>
+    </section>
+  </main>
+
+  <div id="modalBg" class="modal-bg" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" role="document">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <h2 id="modalTitle">Detail Pantai</h2>
+        <button class="close" aria-label="Tutup" onclick="closeModal()">✕</button>
+      </div>
+      <div id="modalContent">
+        <p>Memuat...</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modalBg = document.getElementById('modalBg');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalContent = document.getElementById('modalContent');
+
+    const beachDetails = {
+      "Pantai Uluwatu": `
+        <p><strong>Pesona Tebing dan Ombak yang Mendunia</strong></p>
+        <p>Pantai Uluwatu terletak di ujung selatan Pulau Bali dan terkenal dengan tebing tinggi yang menjorok ke laut, pemandangan matahari terbenam yang menakjubkan, serta ombak besar yang menjadi surga bagi peselancar dunia.</p>
+        <p class="meta"><strong>Aktivitas populer:</strong> Menyaksikan sunset dari tebing, surfing, mengunjungi Pura Luhur Uluwatu, menonton Tari Kecak saat senja.</p>
+        <p class="meta"><strong>Lokasi:</strong> Pecatu, Kuta Selatan, Kabupaten Badung, Bali.</p>
+        <p class="meta"><strong>Jam buka:</strong> 07.00 – 19.00 WITA (perkiraan)</p>
+        <p class="meta"><strong>Harga tiket masuk:</strong> Sekitar Rp20.000 – Rp50.000 (dapat berubah, cek sumber resmi sebelum berangkat)</p>
+        <p><strong>Tips:</strong></p>
+        <ul>
+          <li>Datang lebih awal untuk menghindari kerumunan saat sunset dan mendapatkan spot foto terbaik.</li>
+          <li>Gunakan alas kaki yang nyaman karena ada banyak tangga/anak tangga turun ke area pantai.</li>
+          <li>Hati-hati dengan kera yang sering berada di area pura—jaga barang bawaan.</li>
+          <li>Dukung pengelolaan sampah setempat dengan membawa kantong sampah kecil.</li>
+        </ul>
+        <p class="map-link"><a class="btn ghost" href="https://www.google.com/maps/place/Uluwatu%2C+Bali" target="_blank">Buka di Google Maps</a></p>
+      `,
+
+      "Pantai Kyoko": `
+        <p><strong>Pantai Kyoko — Pasir Putih dan Air Jernih</strong></p>
+        <p>Pantai Kyoko (nama contoh) menawarkan pengalaman pantai yang santai dengan pasir putih lembut dan perairan yang jernih, cocok untuk keluarga dan berenang ringan.</p>
+        <p class="meta"><strong>Aktivitas populer:</strong> Berenang, piknik, bermain pasir, fotografi.</p>
+        <p class="map-link"><a class="btn ghost" href="https://www.google.com/maps/search/Lampung+beach" target="_blank">Buka di Google Maps</a></p>
+      `,
+
+      "Pantai Suluban": `
+        <p><strong>Pantai Suluban — Spot Tersembunyi dengan Formasi Karang</strong></p>
+        <p>Suluban terkenal karena formasi karangnya, celah-celah tebing, dan spot surfing yang menantang. Akses ke pantai melalui tangga kecil di antara tebing.</p>
+        <p class="meta"><strong>Aktivitas populer:</strong> Surfing, fotografi, menjelajahi gua karang saat surut.</p>
+        <p class="map-link"><a class="btn ghost" href="https://www.google.com/maps/search/Suluban+Bali" target="_blank">Buka di Google Maps</a></p>
+      `
+    };
+
+    function openModal(e){
+      e.preventDefault();
+      const beach = e.currentTarget.dataset.beach || 'Pantai';
+      modalTitle.textContent = 'Pelajari lebih lanjut — ' + beach;
+      modalContent.innerHTML = beachDetails[beach] || '<p>Informasi belum tersedia untuk pantai ini.</p>';
+      modalBg.style.display = 'flex';
+      modalBg.setAttribute('aria-hidden','false');
+      modalBg.querySelector('.close').focus();
+    }
+
+    function closeModal(){
+      modalBg.style.display = 'none';
+      modalBg.setAttribute('aria-hidden','true');
+    }
+
+    document.addEventListener('keydown',(ev)=>{ if(ev.key==='Escape') closeModal(); });
+  </script>
+</body>
+</html>

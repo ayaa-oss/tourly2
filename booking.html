@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pemesanan Tiket Liburan - TOURLY</title>
+    <link rel="stylesheet" href="assets/css/booking.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="form-view-active"> 
+    <div class="main-content">
+        
+        <div id="form-view" class="container form-container">
+            <h1>BOOKING TIKET</h1>
+            <h2>TOURLY</h2>
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label for="namaDepan">Nama Lengkap</label>
+                    <div class="name-inputs">
+                        <input type="text" id="namaDepan" placeholder="Nama Depan" required>
+                        <input type="text" id="namaBelakang" placeholder="Nama Belakang" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="nomorHP">Nomor HP/WA</label>
+                    <input type="tel" id="nomorHP" placeholder="Contoh: 081234567890" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" placeholder="contoh@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="pilihTrip">Pilih Tempat Wisata/Penginapan</label>
+                    <select id="pilihTrip" required>
+                        <option value="" data-price="0">Pilih Tempat...</option>
+                        <option value="Suluban Beach" data-price="50000">Suluban Beach (Rp50.000)</option>
+                        <option value="Kyokko Beach" data-price="100000">Kyokko Beach (Rp100.000)</option>
+                        <option value="Nahiwatu Beach" data-price="2500000">Nahiwatu Beach (Rp2.500.000)</option>
+                        <option value="Villa The Ylang Ylang" data-price="10000000">Villa The Ylang Ylang (Rp10.000.000)</option>
+                        <option value="Seaesta Komodo Hotel & Hostel" data-price="6000000">Seaesta Komodo Hotel & Hostel (Rp6.000.000)</option>
+                        <option value="Pan Pasific Hotel" data-price="5000000">Pan Pasific Hotel (Rp5.000.000)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="tanggalPergi">Tanggal Keberangkatan</label>
+                    <input type="date" id="tanggalPergi" required>
+                </div>
+                <div class="form-group">
+                    <label for="jumlahPeserta">Jumlah Orang</label>
+                    <input type="number" id="jumlahPeserta" min="1" value="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="metodePembayaran">Metode Pembayaran</label>
+                    <select id="metodePembayaran" required>
+                        <option value="">Pilih Metode Pembayaran...</option>
+                        <option value="TUNAI" data-bank-name="Pembayaran Tunai">Cash</option>
+                        <option value="BRI" data-bank-name="Transfer BRI">BRI</option>
+                        <option value="BCA" data-bank-name="Transfer BCA">BCA</option>
+                        <option value="BSI" data-bank-name="Transfer BSI">BSI</option>
+                        <option value="MANDIRI" data-bank-name="Transfer MANDIRI">MANDIRI</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Tanggal Lahir</label>
+                    <div class="dob-inputs">
+                        <select id="dobDay" required><option value="">Hari</option></select>
+                        <select id="dobMonth" required>
+                            <option value="">Bulan</option>
+                            <option value="01">Januari</option><option value="02">Februari</option>
+                            <option value="03">Maret</option><option value="04">April</option>
+                            <option value="05">Mei</option><option value="06">Juni</option>
+                            <option value="07">Juli</option><option value="08">Agustus</option>
+                            <option value="09">September</option><option value="10">Oktober</option>
+                            <option value="11">November</option><option value="12">Desember</option>
+                        </select>
+                        <select id="dobYear" required><option value="">Tahun</option></select>
+                    </div>
+                </div>
+                <button type="submit">Daftar Sekarang</button>
+            </form>
+        </div>
+
+        
+        <div id="confirmation-view" class="container confirmation-card hidden">
+            <div class="header-section">
+                <h1 class="main-title">PEMESANAN BERHASIL!</h1>
+                <i class="fas fa-check-circle check-icon"></i>
+            </div>
+            <p class="greeting">Terima kasih, <span id="namaPelanggan">[Nama Pelanggan]</span>! Tiket liburan Anda sudah dikonfirmasi.</p>
+
+            <div class="detail-section">
+                <h3 class="detail-title">Detail Pemesanan</h3>
+                <div class="detail-item">
+                    <span>Nama Trip:</span>
+                    <span id="displayNamaTrip"></span>
+                </div>
+                <div class="detail-item">
+                    <span>Tanggal Pesan:</span>
+                    <span id="displayTanggalPesan"></span>
+                </div>
+                <div class="detail-item">
+                    <span>Tanggal Pergi:</span>
+                    <span id="displayTanggalPergi"></span>
+                </div>
+                <div class="detail-item">
+                    <span>Harga Satuan:</span>
+                    <span id="displayHargaSatuan"></span>
+                </div>
+                <div class="detail-item">
+                    <span>Jumlah Peserta:</span>
+                    <span id="displayJumlahPeserta"></span>
+                </div>
+                <div class="detail-item total-price-item">
+                    <span>TOTAL HARGA:</span>
+                    <span id="displayTotalHarga"></span>
+                </div>
+                <div class="detail-item">
+                    <span>Metode Pembayaran:</span>
+                    <span id="displayMetodePembayaran"></span>
+                </div>
+                
+                <div id="paymentDetailsContainer">
+                </div>
+                
+                <div id="ticketStatusWarning" class="warning-box">
+                </div>
+
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="showETicket()"><i class="fas fa-ticket-alt"></i> LIHAT E-TIKET</button>
+                <button class="btn btn-secondary" onclick="downloadInvoice()"><i class="fas fa-file-invoice"></i> UNDUH INVOICE</button>
+            </div>
+
+            <p class="help-text">Ada pertanyaan? Hubungi Customer Support</p>
+        </div>
+
+        
+        <div id="eticket-view" class="container eticket-container hidden">
+            <div class="eticket-header">
+                <h2>E-tiket</h2>
+                <div class="tourly-logo"><i class="fas fa-plane"></i> TOURLY</div>
+            </div>
+            <div class="booking-code-section">
+                <span>Kode Booking (PNR)</span>
+                <strong id="eticket-pnr">T0URLY</strong>
+            </div>
+
+            <div class="ticket-flight-info">
+                <h3 id="eticket-trip-name-title">Trip ke [Nama Trip]</h3>
+                <div class="trip-details">
+                    <div class="trip-segment">
+                        <div class="trip-times">
+                            <span class="time" id="eticket-time-start">10:00</span>
+                            <span class="date" id="eticket-date"></span>
+                        </div>
+                        <div class="trip-timeline">
+                            <div class="dot"></div>
+                            <div class="line"></div>
+                        </div>
+                        <div class="trip-locations">
+                            <span class="place" id="eticket-location-start">Lokasi Trip Anda</span>
+                            <span class="terminal" id="eticket-location-detail">Nama Akomodasi/Tempat</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="eticket-footer">
+                <div class="detail-item">
+                    <span>Nama Penumpang:</span>
+                    <span id="eticket-nama-penumpang"></span>
+                </div>
+                <div class="detail-item">
+                    <span>Jumlah Orang:</span>
+                    <span id="eticket-jumlah-orang"></span>
+                </div>
+                <div class="detail-item">
+                    <span>Tanggal Lahir:</span>
+                    <span id="eticket-dob"></span>
+                </div>
+                <div class="passenger-info">
+                    Tunjukkan e-tiket ini dan identitas para penumpang saat check-in di lokasi.
+                </div>
+                
+                <div class="print-btn-container">
+                    <button class="print-btn" onclick="window.print()"><i class="fas fa-print"></i> CETAK E-TIKET INI</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const NOMOR_REKENING = '0783456129';
+        let bookingData = {};
+
+        function numberToWords(number) {
+            if (number === 0) return 'nol';
+
+            const units = ['', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan'];
+            const teens = ['sepuluh', 'sebelas', 'dua belas', 'tiga belas', 'empat belas', 'lima belas', 'enam belas', 'tujuh belas', 'delapan belas', 'sembilan belas'];
+            const tens = ['', '', 'dua puluh', 'tiga puluh', 'empat puluh', 'lima puluh', 'enam puluh', 'tujuh puluh', 'delapan puluh', 'sembilan puluh'];
+
+            let words = '';
+
+            if (number < 20) {
+                if (number < 10) words = units[number];
+                else words = teens[number - 10];
+            } else if (number < 100) {
+                words = tens[Math.floor(number / 10)] + (number % 10 !== 0 ? ' ' + units[number % 10] : '');
+            } else if (number < 200) {
+                words = 'seratus' + (number % 100 !== 0 ? ' ' + numberToWords(number % 100) : '');
+            } else if (number < 1000) {
+                words = units[Math.floor(number / 100)] + ' ratus' + (number % 100 !== 0 ? ' ' + numberToWords(number % 100) : '');
+            } else if (number < 2000) {
+                words = 'seribu' + (number % 1000 !== 0 ? ' ' + numberToWords(number % 1000) : '');
+            } else if (number < 1000000) {
+                words = numberToWords(Math.floor(number / 1000)) + ' ribu' + (number % 1000 !== 0 ? ' ' + numberToWords(number % 1000) : '');
+            } else if (number < 1000000000) {
+                words = numberToWords(Math.floor(number / 1000000)) + ' juta' + (number % 1000000 !== 0 ? ' ' + numberToWords(number % 1000000) : '');
+            } else if (number < 1000000000000) {
+                words = numberToWords(Math.floor(number / 1000000000)) + ' miliar' + (number % 1000000000 !== 0 ? ' ' + numberToWords(number % 1000000000) : '');
+            } else if (number < 1000000000000000) {
+                words = numberToWords(Math.floor(number / 1000000000000)) + ' triliun' + (number % 1000000000000 !== 0 ? ' ' + numberToWords(number % 1000000000000) : '');
+            }
+
+            if (words.startsWith('satu ribu')) {
+                words = 'seribu' + words.substring(9);
+            }
+            
+            words = words.trim().toLowerCase();
+            words = words.charAt(0).toUpperCase() + words.slice(1);
+
+            return words;
+        }
+
+        function formatRupiah(number) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(number);
+        }
+
+        function formatTanggal(isoDate) {
+            if (!isoDate) return 'Tidak Diketahui';
+            try {
+                const dateObj = new Date(isoDate + 'T00:00:00'); 
+                const options = { year: 'numeric', month: 'long', day: 'numeric' };
+                return dateObj.toLocaleDateString('id-ID', options);
+            } catch (e) {
+                return isoDate;
+            }
+        }
+        
+        function formatTanggalLahir(day, month, year) {
+            if (!day || !month || !year) return 'Tidak Diketahui';
+            const dateString = `${year}-${month}-${day}`;
+            return formatTanggal(dateString);
+        }
+        
+        function formatDateTime(dateObj) {
+            const options = { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric', 
+                hour: '2-digit', 
+                minute: '2-digit', 
+                second: '2-digit',
+                hour12: false
+            };
+            return dateObj.toLocaleDateString('id-ID', options);
+        }
+
+        window.onload = function() {
+            const dobDay = document.getElementById('dobDay');
+            for (let i = 1; i <= 31; i++) {
+                const option = document.createElement('option');
+                option.value = i < 10 ? '0' + i : i;
+                option.textContent = i;
+                dobDay.appendChild(option);
+            }
+
+            const dobYear = document.getElementById('dobYear');
+            const currentYear = new Date().getFullYear();
+            for (let i = currentYear; i >= currentYear - 100; i--) {
+                const option = document.createElement('option');
+                option.value = i;
+                option.textContent = i;
+                dobYear.appendChild(option);
+            }
+            
+            document.body.classList.add('form-view-active');
+        };
+
+        function showETicket() {
+            if (!bookingData.namaLengkap) {
+                alert('Data pemesanan tidak ditemukan. Harap ulangi proses booking.');
+                return;
+            }
+
+            const pnrCode = Math.random().toString(36).substring(2, 8).toUpperCase(); 
+            
+            document.getElementById('eticket-pnr').textContent = pnrCode;
+            document.getElementById('eticket-trip-name-title').textContent = `E-Tiket Trip: ${bookingData.namaTrip}`;
+            
+            const isHotel = bookingData.namaTrip.includes('Hotel') || bookingData.namaTrip.includes('Villa');
+            document.getElementById('eticket-location-start').textContent = isHotel ? 'Akomodasi Anda' : 'Lokasi Tujuan Anda';
+            document.getElementById('eticket-location-detail').textContent = bookingData.namaTrip; 
+            
+            document.getElementById('eticket-date').textContent = formatTanggal(bookingData.tanggalPergi);
+            
+            document.getElementById('eticket-nama-penumpang').textContent = bookingData.namaLengkap;
+            document.getElementById('eticket-jumlah-orang').textContent = `${bookingData.jumlahPeserta} Orang Dewasa`;
+            document.getElementById('eticket-dob').textContent = bookingData.tanggalLahirFormatted;
+
+
+            document.getElementById('confirmation-view').classList.add('hidden');
+            document.getElementById('eticket-view').classList.remove('hidden');
+
+            document.body.classList.remove('confirmation-view-active');
+            document.body.classList.add('eticket-view-active');
+        }
+
+        function downloadInvoice() {
+            if (!bookingData.namaLengkap) {
+                alert('Data pemesanan tidak ditemukan. Harap ulangi proses booking.');
+                return;
+            }
+
+            const {
+                namaLengkap,
+                namaTrip,
+                hargaSatuan,
+                tanggalPergi,
+                jumlahPeserta,
+                totalHarga,
+                bankName,
+            } = bookingData;
+
+            const noInvoice = 'TRL-' + Math.random().toString(36).substring(2, 10).toUpperCase();
+            const tanggalInvoice = formatTanggal(new Date().toISOString().slice(0, 10)); 
+            const totalHargaFormatted = formatRupiah(totalHarga);
+            const emailCustomer = document.getElementById('email').value || 'Tidak Ada';
+            const nomorHPCustomer = document.getElementById('nomorHP').value || 'Tidak Ada';
+            
+            const terbilangAmount = numberToWords(totalHarga) + ' Rupiah'; 
+
+            const invoiceContent = `
+                <!DOCTYPE html>
+                <html lang="id">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>Invoice - ${namaLengkap}</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background-color: #f0f8ff; }
+                        .invoice-container { width: 750px; margin: 0 auto; padding: 30px; background-color: white; border: 3px solid #00aaff; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); }
+                        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+                        .logo-text { display: flex; align-items: center; border: 3px solid #ffaa00; padding: 5px 10px; border-radius: 5px; background-color: #fff8e1; }
+                        .logo { font-size: 30px; margin-right: 8px; color: #00aaff; }
+                        .company-name { font-size: 26px; font-weight: bold; color: #ffaa00; }
+                        h1 { font-size: 22px; text-align: center; color: #0077cc; border-bottom: 3px solid #00aaff; padding-bottom: 8px; margin-top: 0; }
+                        .details { display: flex; justify-content: space-between; margin-bottom: 15px; font-size: 13px; }
+                        .seller-info { line-height: 1.5; }
+                        .invoice-info table { border-collapse: collapse; }
+                        .invoice-info td:first-child { font-weight: bold; color: #333; min-width: 90px; }
+                        .recipient-info { margin-bottom: 20px; padding: 5px 10px; line-height: 1.4; font-size: 13px; background-color: #e6f7ff; border-left: 5px solid #00aaff; }
+                        .product-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 12px; }
+                        .product-table th, .product-table td { border: 1px solid #aaa; padding: 8px; text-align: left; }
+                        .product-table th { background-color: #00aaff; color: white; text-align: center; text-transform: uppercase; }
+                        .product-table td:nth-child(1) { width: 5%; text-align: center; } 
+                        .product-table td:nth-child(4) { width: 10%; text-align: center; }
+                        .product-table td:nth-child(5), .product-table td:nth-child(6) { width: 15%; text-align: right; }
+                        .product-table tfoot td { padding: 10px; font-size: 13px; }
+                        .product-table tfoot tr:last-child { background-color: #ffaa00; color: white; font-weight: bold; font-size: 15px; }
+                        .text-right { text-align: right; font-weight: bold; }
+                        .total-amount-label { width: 5%; text-align: center; }
+                        .terbilang { margin-top: 20px; font-size: 13px; font-weight: bold; }
+                        .terbilang-box { border: 1px solid #00aaff; background-color: #e6f7ff; padding: 8px; margin-top: 5px; width: 90%; font-style: italic; color: #0077cc; }
+                        .signatures { display: flex; justify-content: space-between; margin-top: 40px; font-size: 13px; }
+                        .signature-box { text-align: center; width: 45%; line-height: 1.5; }
+                        .signature-line { border-bottom: 1px dashed #000; width: 150px; margin: 30px auto 5px; display: block; }
+                        
+                        @media print {
+                            body { background-color: white !important; }
+                            .invoice-container { box-shadow: none !important; border: 1px solid #000 !important; }
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="invoice-container">
+                        <div class="header">
+                            <div class="logo-text">
+                                <span class="logo"><i class="fas fa-plane"></i></span>
+                                <span class="company-name">TOURLY</span>
+                            </div>
+                            <h1>INVOICE PEMBAYARAN LIBURAN</h1>
+                        </div>
+
+                        <div class="details">
+                            <div class="seller-info">
+                                <strong>TOURLY GROUP</strong><br>
+                                Travel Agent Berlisensi<br>
+                                Jaya Regency Z-46 Surabaya<br>
+                                Email : info@tourly.net
+                            </div>
+                            <div class="invoice-info">
+                                <table>
+                                    <tr><td>No Invoice</td><td>:</td><td>${noInvoice}</td></tr>
+                                    <tr><td>Tanggal</td><td>:</td><td>${tanggalInvoice}</td></tr>
+                                    <tr><td>Payment</td><td>:</td><td>${bankName}</td></tr>
+                                    <tr><td>Jatuh Tempo</td><td>:</td><td>${formatTanggal(tanggalPergi)}</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <div class="recipient-info">
+                            Pelanggan Yth:<br>
+                            <strong>${namaLengkap}</strong><br>
+                            Email: ${emailCustomer}<br>
+                            HP: ${nomorHPCustomer}
+                        </div>
+
+                        <table class="product-table">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Kode Layanan</th>
+                                    <th>Deskripsi Layanan</th>
+                                    <th>Pax/Unit</th>
+                                    <th>Harga Satuan</th>
+                                    <th>Jumlah</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>TRIP-${Math.random().toString(36).substring(2, 6).toUpperCase()}</td>
+                                    <td>Tiket/Akomodasi: ${namaTrip}</td>
+                                    <td>${jumlahPeserta}</td>
+                                    <td>${formatRupiah(hargaSatuan).replace('Rp', '').trim()}</td>
+                                    <td>${formatRupiah(totalHarga).replace('Rp', '').trim()}</td>
+                                </tr>
+                                <tr><td>2</td><td></td><td></td><td></td><td></td><td></td></tr>
+                                <tr><td>3</td><td></td><td></td><td></td><td></td><td></td></tr>
+                                <tr><td>4</td><td></td><td></td><td></td><td></td><td></td></tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="4" class="text-right"><strong>Total Pembayaran</strong></td>
+                                    <td class="total-amount-label">Rp</td>
+                                    <td class="total-amount final-total">${totalHargaFormatted.replace('Rp', '').trim()}</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+
+                        <div class="terbilang">
+                            Terbilang:
+                            <div class="terbilang-box">${terbilangAmount}</div>
+                        </div>
+
+                        <div class="signatures">
+                            <div class="signature-box">
+                                Diterima oleh,
+                                <div class="signature-line"></div>
+                                ( &nbsp; ${namaLengkap} &nbsp; )
+                            </div>
+                            <div class="signature-box">
+                                Hormat kami,<br>
+                                **TOURLY Admin**
+                                <div class="signature-line"></div>
+                                ( &nbsp; ${'Admin Tourly'} &nbsp; )
+                            </div>
+                        </div>
+
+                    </div>
+                </body>
+                </html>
+            `;
+
+            const invoiceWindow = window.open('', 'Invoice', 'width=850,height=700');
+            invoiceWindow.document.write(invoiceContent);
+            invoiceWindow.document.close();
+        }
+
+
+        document.getElementById('bookingForm').addEventListener('submit', function(event) {
+            event.preventDefault(); 
+            
+            const tanggalPesan = new Date();
+            const tanggalPesanFormatted = formatDateTime(tanggalPesan);
+
+            const namaDepan = document.getElementById('namaDepan').value;
+            const namaBelakang = document.getElementById('namaBelakang').value;
+            const namaLengkap = namaDepan + ' ' + namaBelakang;
+            
+            const selectTrip = document.getElementById('pilihTrip');
+            const selectedOption = selectTrip.options[selectTrip.selectedIndex];
+            const namaTrip = selectedOption.value;
+            
+            const hargaSatuan = parseInt(selectedOption.getAttribute('data-price')) || 0;
+            const tanggalPergi = document.getElementById('tanggalPergi').value;
+            const jumlahPeserta = parseInt(document.getElementById('jumlahPeserta').value);
+            
+            const dobDay = document.getElementById('dobDay').value;
+            const dobMonth = document.getElementById('dobMonth').value;
+            const dobYear = document.getElementById('dobYear').value;
+            const tanggalLahirFormatted = formatTanggalLahir(dobDay, dobMonth, dobYear);
+
+            const selectPayment = document.getElementById('metodePembayaran');
+            const selectedPaymentOption = selectPayment.options[selectPayment.selectedIndex];
+            const bankCode = selectedPaymentOption.value;
+            const bankName = selectedPaymentOption.getAttribute('data-bank-name');
+            const paymentDetailsContainer = document.getElementById('paymentDetailsContainer');
+            const ticketStatusWarning = document.getElementById('ticketStatusWarning');
+
+            const totalHarga = hargaSatuan * jumlahPeserta;
+
+            bookingData = {
+                namaLengkap,
+                namaTrip,
+                hargaSatuan,
+                tanggalPergi,
+                jumlahPeserta,
+                totalHarga,
+                bankCode,
+                bankName,
+                tanggalLahirFormatted
+            };
+
+            document.getElementById('namaPelanggan').textContent = namaLengkap;
+            document.getElementById('displayNamaTrip').textContent = namaTrip;
+            document.getElementById('displayHargaSatuan').textContent = formatRupiah(hargaSatuan);
+            document.getElementById('displayTanggalPesan').textContent = tanggalPesanFormatted;
+            document.getElementById('displayTanggalPergi').textContent = formatTanggal(tanggalPergi);
+            document.getElementById('displayJumlahPeserta').textContent = `${jumlahPeserta} Orang`;
+            document.getElementById('displayTotalHarga').textContent = formatRupiah(totalHarga); 
+            document.getElementById('displayMetodePembayaran').textContent = bankName;
+            
+            paymentDetailsContainer.innerHTML = ''; 
+            ticketStatusWarning.innerHTML = '';
+
+            if (bankCode === 'TUNAI') {
+                paymentDetailsContainer.innerHTML = `
+                    <div class="cash-info">
+                        <p style="font-weight: bold; color: var(--color-success);"><i class="fas fa-coins"></i> PEMBAYARAN DI TEMPAT (CASH ON ARRIVAL)</p>
+                        <p>Total biaya sebesar **${formatRupiah(totalHarga)}** akan dibayarkan secara tunai saat Anda tiba di lokasi/berangkat.</p>
+                        <p>Mohon siapkan uang tunai sesuai jumlah tersebut.</p>
+                    </div>
+                `;
+                ticketStatusWarning.style.backgroundColor = '#d1e7dd'; 
+                ticketStatusWarning.style.color = '#0a3622'; 
+                ticketStatusWarning.innerHTML = `
+                    <i class="fas fa-info-circle"></i> E-Tiket Anda sudah **Siap**. Silakan lihat E-Tiket Anda.
+                `;
+            } else if (['BRI', 'BCA', 'BSI', 'MANDIRI'].includes(bankCode)) {
+                paymentDetailsContainer.innerHTML = `
+                    <div class="transfer-info">
+                        <p>Mohon segera lakukan **Transfer Bank** ke rekening berikut:</p>
+                        <p><span class="bank-name">${bankName}</span></p>
+                        <p>Nomor Rekening: <span style="font-size: 1.2em; color: var(--color-primary); font-family: monospace;">${NOMOR_REKENING}</span></p>
+                        <p>Atas Nama: TOURLY GROUP</p>
+                        <p style="margin-top: 10px;">Transfer harus sesuai jumlah **${formatRupiah(totalHarga)}** sebelum tanggal keberangkatan.</p>
+                    </div>
+                `;
+                ticketStatusWarning.style.backgroundColor = '#feebc8'; 
+                ticketStatusWarning.style.color = '#9c4221'; 
+                ticketStatusWarning.innerHTML = `
+                    <i class="fas fa-exclamation-triangle"></i> E-Tiket akan diterbitkan setelah pembayaran **Transfer Bank diverifikasi**.
+                `;
+            }
+
+            document.getElementById('form-view').classList.add('hidden');
+            document.getElementById('confirmation-view').classList.remove('hidden');
+
+            document.body.classList.remove('form-view-active');
+            document.body.classList.add('confirmation-view-active');
+        });
+    </script>
+</body>
+</html>

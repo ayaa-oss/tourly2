@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Instagram 4 Orang</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Atur ulang gaya dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #fafafa; /* Warna latar belakang khas Instagram */
+            color: #262626;
+            line-height: 1.6;
+        }
+
+        /* --- Header --- */
+        header {
+            background-color: #ffffff;
+            padding: 20px 0;
+            text-align: center;
+            border-bottom: 1px solid #dbdbdb;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        header h1 {
+            color: #e4405f; /* Sedikit warna merah muda-merah */
+            font-weight: 700;
+        }
+
+        /* --- Container Utama --- */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: flex; /* Menggunakan Flexbox untuk tata letak */
+            flex-wrap: wrap; /* Memastikan kartu bisa pindah baris */
+            gap: 30px; /* Jarak antar kartu */
+            justify-content: center; /* Pusatkan kartu di tengah */
+        }
+
+        /* --- Gaya Profil Instagram --- */
+        .insta-profile {
+            background-color: #ffffff;
+            border: 1px solid #dbdbdb;
+            border-radius: 8px;
+            padding: 25px;
+            width: 100%; /* Default 100% untuk layar kecil */
+            max-width: 280px; /* Lebar maksimum kartu */
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .insta-profile:hover {
+            transform: translateY(-5px); /* Efek melayang saat dihover */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        /* Foto Profil */
+        .profile-pic {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%; /* Membuat gambar lingkaran */
+            overflow: hidden;
+            margin: 0 auto 15px;
+            border: 3px solid #c13584; /* Border warna Instagram */
+            padding: 2px;
+        }
+
+        .profile-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        /* Username dan Nama */
+        .insta-profile h2 {
+            font-size: 1.5em;
+            margin-bottom: 5px;
+            color: #262626;
+        }
+
+        .insta-profile .username {
+            color: #8e8e8e;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        /* Bio */
+        .insta-profile .bio {
+            font-size: 1em;
+            margin-bottom: 20px;
+            color: #484848;
+            min-height: 40px; /* Agar semua kartu punya tinggi bio minimal */
+        }
+
+        /* Tombol */
+        .insta-button {
+            display: inline-block;
+            background-image: linear-gradient(to right, #833ab4, #fd1d1d, #fcb045); /* Gradien khas Instagram */
+            color: white;
+            padding: 10px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: opacity 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .insta-button:hover {
+            opacity: 0.9;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #ffffff;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+            border-top: 1px solid #dbdbdb;
+            color: #8e8e8e;
+            font-size: 0.85em;
+        }
+
+        /* Media Query untuk Responsif */
+        @media (max-width: 600px) {
+            .container {
+                flex-direction: column; /* Tumpuk kartu di layar kecil */
+                align-items: center;
+            }
+
+            .insta-profile {
+                max-width: 90%; /* Lebar kartu lebih besar di layar HP */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Galeri Profil Instagram</h1>
+    </header>
+
+    <div class="container">
+        <div class="insta-profile">
+            <div class="profile-pic">
+                <img src="assets/images/asih (3).jpeg" alt="Foto Profil Orang 1">
+            </div>
+            <h2>ASIH AGUSTINA</h2>
+            <p class="username">@asihtna_</p>
+            <p class="bio">Berusaha,Doa,Orang Tua</p>
+            <a href="https://www.instagram.com/asihtna_" target="_blank" class="insta-button">Kunjungi Profil</a>
+        </div>
+
+        <div class="insta-profile">
+            <div class="profile-pic">
+                <img src="assets/images/aura.jpeg" alt="Foto Profil Orang 2">
+            </div>
+            <h2><Nav>CISILIA AURA</Nav></h2>
+            <p class="username">@lalaaaa_niii1</p>
+            <p class="bio">Yang penting hidup</p>
+            <a href="https://www.instagram.com/lalaaaa_niii1" target="_blank" class="insta-button">Kunjungi Profil</a>
+        </div>
+
+        <div class="insta-profile">
+            <div class="profile-pic">
+                <img src="assets/images/nasywa.jpeg" alt="Foto Profil Orang 3">
+            </div>
+            <h2>NASYWA AULIA</h2>
+            <p class="username">@aul._xya</p>
+            <p class="bio">Hidup udah pusing jangan di buat pusing</p>
+            <a href="https://www.instagram.com/aul._xya" target="_blank" class="insta-button">Kunjungi Profil</a>
+        </div>
+
+        <div class="insta-profile">
+            <div class="profile-pic">
+                <img src="assets/images/rahma.jpeg" alt="Foto Profil Orang 4">
+            </div>
+            <h2>RAHMA DHINI APRIANI</h2>
+            <p class="username">@rahwr_1733</p>
+            <p class="bio"> Hidup untuk makan dan makan untuk hidup</p>
+            <a href="https://www.instagram.com/rahwr_1733" target="_blank" class="insta-button">Kunjungi Profil</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Profil instagram kami</p>
+    </footer>
+
+</body>
+</html>
